@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fb">
+  <title>Noxel Meet — Learn together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeBrand"><span class="brand-mark">N</span><span>Noxel<span class="brand-light">Meet</span></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span class="small-muted">Live learning, made simple</span></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="home-layout">
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> VIRTUAL CLASSROOM</div>
+        <h1>Make space<br>for <span>better learning.</span></h1>
+        <p class="hero-copy">A calm, focused place to meet, teach and learn together — wherever you are.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="openCreate">Create a class <span>↗</span></button>
+          <button class="btn btn-secondary" id="openJoin">Join with a code</button>
+        </div>
+        <div class="hero-foot"><span class="mini-avatars"><i>A</i><i>M</i><i>+</i></span><span>Made for focused group learning</span></div>
+      </div>
+      <div class="home-card">
+        <div class="card-heading"><div><span class="eyebrow">GET STARTED</span><h2>Your classroom</h2></div><div class="sparkle">✳</div></div>
+        <div class="action-tile" id="createTile"><div class="tile-icon violet">＋</div><div><b>Create a new class</b><small>Start a room and invite your students</small></div><span class="tile-arrow">→</span></div>
+        <div class="action-tile" id="joinTile"><div class="tile-icon blue">↗</div><div><b>Join a class</b><small>Enter a class code or invitation link</small></div><span class="tile-arrow">→</span></div>
+        <div class="public-section"><div class="section-row"><b>Open classes</b><button class="text-btn" id="refreshRooms">Refresh ↻</button></div><div id="publicRooms" class="public-rooms"><div class="empty-state">No public classes are live right now.</div></div></div>
+      </div>
+    </section>
+
+    <section id="createView" class="form-view hidden">
+      <button class="back-btn" data-home>← Back</button>
+      <div class="form-card"><div class="eyebrow">NEW CLASS</div><h2>Create your classroom</h2><p>Set up a space and share the class code with your learners.</p>
+        <form id="createForm">
+          <label>Your name<input id="teacherName" maxlength="32" placeholder="e.g. Alex Morgan" required></label>
+          <label>Class name<input id="classTitle" maxlength="64" placeholder="e.g. English — Unit 3" required></label>
+          <label>Who can join?<select id="visibility"><option value="private">Private — invitation code required</option><option value="public">Public — listed for everyone</option></select></label>
+          <button class="btn btn-primary full" type="submit">Create class <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="joinView" class="form-view hidden">
+      <button class="back-btn" data-home>← Back</button>
+      <div class="form-card"><div class="eyebrow">JOIN A CLASS</div><h2>You're invited.</h2><p>Enter your name and the code shared by your teacher.</p>
+        <form id="joinForm">
+          <label>Your name<input id="studentName" maxlength="32" placeholder="Your name" required></label>
+          <label>Class code<input id="classCode" maxlength="8" placeholder="e.g. A4B29C" required></label>
+          <button class="btn btn-primary full" type="submit">Join classroom <span>→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="roomView" class="room-view hidden">
+      <div class="room-top"><div><div class="eyebrow">LIVE CLASSROOM <span class="live-pill"><i></i> LIVE</span></div><h2 id="roomTitle">Classroom</h2><div class="room-sub">Code: <b id="roomCode">------</b> <button class="copy-btn" id="copyCode">Copy</button></div></div><button class="btn btn-danger-outline" id="leaveBtn">Leave class</button></div>
+      <div class="room-layout">
+        <div class="stage-column">
+          <div class="video-grid" id="videoGrid">
+            <div class="video-placeholder" id="localPlaceholder"><div class="avatar-large" id="localAvatar">Y</div><b id="localLabel">You</b><small>Connecting camera…</small></div>
+          </div>
+          <div class="controls">
+            <button class="control-btn active" id="micBtn"><span>🎙</span><small>Mute</small></button>
+            <button class="control-btn active" id="cameraBtn"><span>▣</span><small>Camera</small></button>
+            <button class="control-btn" id="screenBtn"><span>▱</span><small>Share screen</small></button>
+            <button class="control-btn end-call" id="leaveCallBtn"><span>↗</span><small>Leave</small></button>
+          </div>
+          <div class="notice">Tip: Allow camera and microphone access when your browser asks. Use headphones to reduce echo.</div>
+        </div>
+        <aside class="side-panel">
+          <div class="tabs"><button class="tab active" data-tab="people">People <span id="peopleCount">1</span></button><button class="tab" data-tab="chat">Chat</button></div>
+          <div id="peoplePanel" class="panel-content"><div id="peopleList"></div></div>
+          <div id="chatPanel" class="panel-content hidden"><div id="chatMessages" class="chat-messages"></div><form id="chatForm" class="chat-form"><input id="chatInput" maxlength="500" placeholder="Message the class…"><button type="submit">↑</button></form></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <footer>© 2026 Noxel Meet <span>•</span> Learn together.</footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+                                                                                                                                                      </html>
