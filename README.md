@@ -1,4 +1,4 @@
-# Noxel Meet — MVP 1.0
+# Mythoria Meeting — MVP 1.0
 
 A minimal virtual-classroom web app with public/private rooms, room codes, live video/audio (WebRTC), chat, participant list, teacher removal controls, and screen sharing.
 
